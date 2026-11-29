@@ -67,6 +67,7 @@ function EditProduct() {
 
       {!loading && product && (
         <ProductForm
+          key={product._id}
           initialProduct={product}
           onSubmit={handleUpdate}
           submitLabel="Guardar cambios"

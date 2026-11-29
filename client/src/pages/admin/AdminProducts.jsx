@@ -30,7 +30,27 @@ function AdminProducts() {
   };
 
   useEffect(() => {
-    loadProducts();
+    let ignore = false;
+
+    getProducts()
+      .then((data) => {
+        if (!ignore) {
+          setProducts(data);
+          setError('');
+        }
+      })
+      .catch((err) => {
+        if (!ignore) {
+          setError(err.message || 'No pudimos cargar los productos.');
+        }
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const handleDeactivate = async (product) => {

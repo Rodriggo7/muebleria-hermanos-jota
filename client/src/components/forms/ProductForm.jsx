@@ -13,13 +13,28 @@ const INITIAL_VALUES = {
   images: '',
 };
 
+function buildInitialValues(initialProduct) {
+  if (!initialProduct) return INITIAL_VALUES;
+
+  return {
+    name: initialProduct.name ?? '',
+    description: initialProduct.description ?? '',
+    price: String(initialProduct.price ?? ''),
+    category: initialProduct.category ?? '',
+    stock: String(initialProduct.stock ?? 0),
+    images: Array.isArray(initialProduct.images)
+      ? initialProduct.images.join('\n')
+      : '',
+  };
+}
+
 function ProductForm({
   initialProduct,
   onSubmit,
   submitLabel = 'Guardar producto',
   loading = false,
 }) {
-  const [form, setForm] = useState(INITIAL_VALUES);
+  const [form, setForm] = useState(() => buildInitialValues(initialProduct));
   const [categories, setCategories] = useState([]);
   const [error, setError] = useState('');
 
@@ -49,21 +64,6 @@ function ProductForm({
       ignore = true;
     };
   }, []);
-
-  useEffect(() => {
-    if (!initialProduct) return;
-
-    setForm({
-      name: initialProduct.name ?? '',
-      description: initialProduct.description ?? '',
-      price: String(initialProduct.price ?? ''),
-      category: initialProduct.category ?? '',
-      stock: String(initialProduct.stock ?? 0),
-      images: Array.isArray(initialProduct.images)
-        ? initialProduct.images.join('\n')
-        : '',
-    });
-  }, [initialProduct]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
