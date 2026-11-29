@@ -68,7 +68,9 @@ function Login() {
         password: values.password,
       });
 
-      const destination = location.state?.from?.pathname || '/productos';
+      const from = location.state?.from;
+      const destination =
+        typeof from === 'string' ? from : from?.pathname || '/productos';
       navigate(destination, { replace: true });
     } catch (error) {
       setFormError(error.message || 'No pudimos iniciar sesión. Revisá tus datos.');

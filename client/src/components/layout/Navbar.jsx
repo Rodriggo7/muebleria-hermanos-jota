@@ -55,6 +55,11 @@ export default function Navbar() {
     logout?.();
   };
 
+  const links =
+    user?.role === "admin"
+      ? [...NAV_LINKS, { to: "/admin", label: "Admin" }]
+      : NAV_LINKS;
+
   return (
     <>
       <header className="header">
@@ -69,7 +74,7 @@ export default function Navbar() {
             aria-label="Navegación principal"
           >
             <ul className="navList">
-              {NAV_LINKS.map(({ to, label, end }) => (
+              {links.map(({ to, label, end }) => (
                 <li key={to}>
                   <NavLink
                     to={to}

@@ -59,8 +59,10 @@ function ProductView({ product }) {
   const { addItem, getQuantity } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   const { _id, name, description, price, category, stock, images, specs } = product;
+  const primaryImage = images?.[0];
 
   const inCart = getQuantity(_id);
   const available = Math.max(0, (Number(stock) || 0) - inCart);
@@ -82,7 +84,18 @@ function ProductView({ product }) {
   return (
     <div className={styles.layout}>
       <div className={styles.gallery}>
-        <img className={styles.mainImage} src={images?.[0]} alt={name} width="800" height="600" />
+        {primaryImage && !imageError ? (
+          <img
+            className={styles.mainImage}
+            src={primaryImage}
+            alt={name}
+            width="800"
+            height="600"
+            onError={() => setImageError(true)}
+          />
+        ) : (
+          <span className={styles.imageFallback} role="img" aria-label={`Sin imagen disponible para ${name}`} />
+        )}
       </div>
 
       <div className={styles.info}>

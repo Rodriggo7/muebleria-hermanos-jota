@@ -1,8 +1,11 @@
 // Cliente HTTP de la app. Todas las respuestas de la API tienen la forma { success, message, data }.
 
-export const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
+const RAW_API_URL = import.meta.env.VITE_API_URL?.trim();
+const API_URL = RAW_API_URL ? RAW_API_URL.replace(/\/+$/, '') : '';
 
-const API_URL = import.meta.env.VITE_API_URL;
+// En producción o cuando hay VITE_API_URL definida, siempre se consulta la API real.
+export const USE_MOCK =
+  !import.meta.env.PROD && !API_URL && import.meta.env.VITE_USE_MOCK === 'true';
 
 // Misma clave que usa AuthContext (services/authService.js) para guardar el JWT.
 const TOKEN_KEY = 'token';
@@ -10,6 +13,10 @@ const TOKEN_KEY = 'token';
 const NETWORK_ERROR_MESSAGE = 'No pudimos conectar con el servidor. Revisá tu conexión e intentá de nuevo.';
 
 export async function apiFetch(path, { method = 'GET', body, headers = {} } = {}) {
+  if (!API_URL) {
+    throw new Error('Falta configurar VITE_API_URL para conectar con el servidor.');
+  }
+
   const token = localStorage.getItem(TOKEN_KEY);
 
   let res;

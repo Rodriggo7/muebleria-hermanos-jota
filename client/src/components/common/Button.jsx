@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "./Button.module.css";
 import cx from "../../utils/cx";
 
@@ -9,6 +10,7 @@ export default function Button({
   loading = false,
   disabled = false,
   href,
+  to,
   type = "button",
   className,
   onClick,
@@ -32,6 +34,21 @@ export default function Button({
     }
     if (onClick) onClick(event);
   };
+
+  if (to) {
+    return (
+      <Link
+        to={to}
+        className={classes}
+        aria-disabled={disabled || undefined}
+        aria-busy={loading || undefined}
+        onClick={handleClick}
+        {...rest}
+      >
+        {children}
+      </Link>
+    );
+  }
 
   if (href) {
     return (
