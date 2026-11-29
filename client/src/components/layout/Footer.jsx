@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { STORE_INFO } from "../../utils/storeInfo.js";
-import "./Footer.css";
+import styles from "./Footer.module.css";
 
 const NAV_LINKS = [
   { to: "/productos", label: "Productos" },
@@ -57,19 +57,19 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="footer">
-      <div className="container inner">
-        <div className="grid">
-          <div className="brand">
-            <p className="brandName">{STORE_INFO.name}</p>
-            <p className="tagline">{STORE_INFO.tagline}</p>
+    <footer className={styles.footer}>
+      <div className={`container ${styles.inner}`}>
+        <div className={styles.grid}>
+          <div className={styles.brand}>
+            <p className={styles.brandName}>{STORE_INFO.name}</p>
+            <p className={styles.tagline}>{STORE_INFO.tagline}</p>
 
-            <div className="social">
+            <div className={styles.social}>
               {SOCIAL_LINKS.map(({ href, label, Icon }) => (
                 <a
                   key={href}
                   href={href}
-                  className="socialLink"
+                  className={styles.socialLink}
                   aria-label={label}
                   title={label}
                   {...EXTERNAL}
@@ -80,12 +80,12 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav className="column" aria-label="Navegación del pie de página">
-            <h2 className="columnTitle">Navegación</h2>
-            <ul className="list" role="list">
+          <nav className={styles.column} aria-label="Navegación del pie de página">
+            <h2 className={styles.columnTitle}>Navegación</h2>
+            <ul className={styles.list} role="list">
               {NAV_LINKS.map(({ to, label }) => (
                 <li key={to}>
-                  <Link to={to} className="link">
+                  <Link to={to} className={styles.link}>
                     {label}
                   </Link>
                 </li>
@@ -93,33 +93,33 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div className="column">
-            <h2 className="columnTitle">Contacto</h2>
-            <ul className="list" role="list">
+          <div className={styles.column}>
+            <h2 className={styles.columnTitle}>Contacto</h2>
+            <ul className={styles.list} role="list">
               <li>{STORE_INFO.address}</li>
               <li>
-                <a href={STORE_INFO.whatsapp.url} className="link" {...EXTERNAL}>
+                <a href={STORE_INFO.whatsapp.url} className={styles.link} {...EXTERNAL}>
                   {STORE_INFO.whatsapp.label}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${STORE_INFO.email}`} className="link">
+                <a href={`mailto:${STORE_INFO.email}`} className={styles.link}>
                   {STORE_INFO.email}
                 </a>
               </li>
             </ul>
           </div>
 
-          <div className="column">
-            <h2 className="columnTitle">Horarios</h2>
-            <ul className="list" role="list">
+          <div className={styles.column}>
+            <h2 className={styles.columnTitle}>Horarios</h2>
+            <ul className={styles.list} role="list">
               <li>{STORE_INFO.hours}</li>
             </ul>
           </div>
         </div>
 
-        <div className="bottom">
-          <p className="copy">
+        <div className={styles.bottom}>
+          <p className={styles.copy}>
             © {year} {STORE_INFO.name}. {STORE_INFO.legal}
           </p>
         </div>

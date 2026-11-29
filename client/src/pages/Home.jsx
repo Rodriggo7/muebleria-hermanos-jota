@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Button from '../components/common/Button.jsx';
 import ProductList from '../components/products/ProductList.jsx';
 import { getCategories, getProducts } from '../services/productService.js';
 
@@ -142,7 +143,9 @@ function Home() {
             <h1 className={styles.heroTitle}>Hermanos Jota</h1>
             <p className={styles.heroText}>Cada pieza cuenta la historia de manos expertas y materiales nobles.</p>
             <div className={styles.heroActions}>
-              <Link to="/productos">Ver productos</Link>
+              <Button to="/productos" size="lg">
+                Ver productos
+              </Button>
             </div>
           </div>
           <div className={styles.heroMedia}>
@@ -157,7 +160,7 @@ function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="home-featured">
+      <section className="section" aria-labelledby="home-featured">
         <div className={styles.sectionHeader}>
           <h2 id="home-featured" className={styles.sectionTitle}>
             Productos destacados
@@ -173,7 +176,7 @@ function Home() {
       </section>
 
       {status === 'ready' && categoryCards.length > 0 && (
-        <section aria-labelledby="home-categories">
+        <section className="section" aria-labelledby="home-categories">
           <div className={styles.sectionHeader}>
             <h2 id="home-categories" className={styles.sectionTitle}>
               Categorías
@@ -197,7 +200,7 @@ function Home() {
         </section>
       )}
 
-      <section aria-label="Beneficios">
+      <section className="section" aria-label="Beneficios">
         <ul className={styles.benefits} role="list">
           {BENEFITS.map(({ title, text, Icon }) => (
             <li key={title} className={styles.benefit}>
@@ -213,20 +216,22 @@ function Home() {
         </ul>
       </section>
 
-      <section className={styles.banner}>
-        <div>
-          <h2 className={styles.bannerTitle}>Programa Herencia Viva</h2>
-          <p className={styles.bannerText}>
-            Vivir con Hermanos Jota se convierte en parte de tu ritual diario. Cada pieza envejece con gracia: no solo
-            compraste muebles, invertiste en un legado.
-          </p>
+      <section className="section">
+        <div className={styles.banner}>
+          <div>
+            <h2 className={styles.bannerTitle}>Programa Herencia Viva</h2>
+            <p className={styles.bannerText}>
+              Vivir con Hermanos Jota se convierte en parte de tu ritual diario. Cada pieza envejece con gracia: no solo
+              compraste muebles, invertiste en un legado.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className={styles.cta}>
+      <section className={`section ${styles.cta}`}>
         <h2>Visitá nuestra Casa Taller</h2>
         <p className={styles.ctaText}>Te esperamos en San Cristóbal para conocer cada pieza de cerca.</p>
-        <Link to="/contacto">Contacto</Link>
+        <Button to="/contacto">Contacto</Button>
       </section>
     </>
   );
