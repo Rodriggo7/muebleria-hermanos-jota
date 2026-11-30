@@ -1,5 +1,4 @@
-﻿
-import orderService from "../services/orderService.js";
+﻿import orderService from "../services/orderService.js";
 
 export const createOrder = async (req, res, next) => {
   try {
@@ -84,10 +83,46 @@ export const updateOrderStatus = async (req, res, next) => {
   }
 };
 
+export const cancelMyOrder = async (req, res, next) => {
+  try {
+    const order = await orderService.cancelPendingOrder(
+      req.params.id,
+      req.user.id
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Pedido cancelado correctamente",
+      data: order,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const hideMyCancelledOrderFromHistory = async (req, res, next) => {
+  try {
+    const order = await orderService.hideCancelledOrderFromHistory(
+      req.params.id,
+      req.user.id
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Pedido quitado del historial correctamente",
+      data: order,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export default {
   createOrder,
   getMyOrders,
   getAllOrders,
   getOrderById,
   updateOrderStatus,
+  cancelMyOrder,
+  hideMyCancelledOrderFromHistory,
 };

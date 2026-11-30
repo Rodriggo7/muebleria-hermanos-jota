@@ -1,3 +1,4 @@
+
 .hero {
   background-color: var(--color-surface-alt);
   background-image: var(--texture-veta);
@@ -58,7 +59,7 @@
   object-fit: cover;
 }
 
-/* Encabezado de sección: título + enlace "Ver todo" */
+/* Encabezado de sección */
 .sectionHeader {
   display: flex;
   flex-wrap: wrap;
@@ -73,13 +74,13 @@
   font-size: var(--heading-2);
 }
 
-/* Descripción bajo el título de sección */
+/* Descripción bajo el título */
 .sectionText {
   margin-top: var(--space-2);
   color: var(--color-text-muted);
 }
 
-/* Enlace "Ver todo" de la sección */
+/* Enlace Ver todo */
 .sectionLink {
   font-weight: var(--weight-semibold);
   color: var(--color-primary-600);
@@ -103,7 +104,7 @@
   gap: var(--space-3);
 }
 
-/* Tarjeta de categoría: imagen completa con nombre encima */
+/* Tarjeta de categoría */
 .categoryCard {
   position: relative;
   display: flex;
@@ -130,11 +131,15 @@
   transform: scale(1.05);
 }
 
-/* Degradado inferior para que el texto blanco sea legible */
+/* Degradado inferior */
 .categoryOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(58, 29, 17, 0.85), rgba(58, 29, 17, 0) 65%);
+  background: linear-gradient(
+    to top,
+    rgba(58, 29, 17, 0.85),
+    rgba(58, 29, 17, 0) 65%
+  );
 }
 
 /* Nombre de la categoría */
@@ -147,6 +152,54 @@
   color: var(--color-text-inverse);
 }
 
+/* Tarjetas sin fotografía: Próximamente */
+.categoryCardEmpty {
+  background-color: #654333;
+  background-image: none;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.categoryCardEmpty:hover .categoryComingSoon {
+  transform: none;
+}
+
+.categoryComingSoon {
+  position: absolute;
+  left: 0;
+  bottom: 3.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: auto;
+  height: auto;
+  padding: var(--space-4);
+  text-align: left;
+  transition: none;
+}
+
+.comingSoonTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: var(--weight-bold);
+  color: var(--color-alabaster);
+}
+
+.comingSoonDivider {
+  width: 2.6rem;
+  height: 2px;
+  background-color: #D4A437;
+  border-radius: 999px;
+}
+
+.comingSoonText {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  color: var(--color-alabaster);
+}
+
 /* Lista de beneficios */
 .benefits {
   display: grid;
@@ -154,7 +207,7 @@
   margin: 0;
 }
 
-/* Un beneficio: icono + texto */
+/* Un beneficio */
 .benefit {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -188,7 +241,7 @@
   color: var(--color-text-muted);
 }
 
-/* Banner promocional: bloque de color con veta */
+/* Banner promocional */
 .banner {
   display: flex;
   flex-direction: column;
@@ -213,7 +266,7 @@
   color: var(--color-primary-100);
 }
 
-/* Llamado a la acción final centrado */
+/* Llamado a la acción */
 .cta {
   display: flex;
   flex-direction: column;

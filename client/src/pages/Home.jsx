@@ -7,27 +7,26 @@ import { getCategories, getProducts } from '../services/productService.js';
 
 import styles from './Home.module.css';
 
-// Destacados: un producto con stock por categoría (hasta 4), elegidos de los datos de la API.
-// No se usan ids fijos: los del mock no existen en la base real.
 const FEATURED_COUNT = 4;
 
 function pickFeatured(products, categories) {
   const available = products.filter((p) => p.stock > 0);
   const picked = [];
+
   for (const { value } of categories) {
     const product = available.find((p) => p.category === value);
     if (product) picked.push(product);
     if (picked.length === FEATURED_COUNT) return picked;
   }
-  // Si hay menos categorías con stock que lugares, se completa con otros productos.
+
   for (const product of available) {
     if (picked.length === FEATURED_COUNT) break;
     if (!picked.includes(product)) picked.push(product);
   }
+
   return picked;
 }
 
-// Íconos de trazo simples (24×24), decorativos.
 const iconProps = {
   width: 24,
   height: 24,
@@ -67,7 +66,6 @@ const ToolIcon = () => (
   </svg>
 );
 
-// Contenido oficial del manual de marca.
 const BENEFITS = [
   {
     title: 'Madera certificada',
@@ -126,13 +124,16 @@ function Home() {
   }, []);
 
   const { status, products, categories, error } = data;
-
   const featured = pickFeatured(products, categories);
 
   const categoryCards = categories.map(({ value, label }) => ({
     value,
     label,
-    image: products.find((product) => product.category === value)?.images?.[0],
+    image: products.find(
+      (product) =>
+        product.category === value &&
+        product.images?.[0]
+    )?.images?.[0],
   }));
 
   return (
@@ -141,7 +142,9 @@ function Home() {
         <div className={styles.heroInner}>
           <div className={styles.heroContent}>
             <h1 className={styles.heroTitle}>Hermanos Jota</h1>
-            <p className={styles.heroText}>Cada pieza cuenta la historia de manos expertas y materiales nobles.</p>
+            <p className={styles.heroText}>
+              Cada pieza cuenta la historia de manos expertas y materiales nobles.
+            </p>
             <div className={styles.heroActions}>
               <Button to="/productos" size="lg">
                 Ver productos
@@ -187,12 +190,29 @@ function Home() {
               <Link
                 key={value}
                 to={`/productos?category=${encodeURIComponent(value)}`}
-                className={styles.categoryCard}
+                className={`${styles.categoryCard} ${!image ? styles.categoryCardEmpty : ''}`}
               >
-                {image && (
-                  <img className={styles.categoryImage} src={image} alt="" width="400" height="500" loading="lazy" />
+                {image ? (
+                  <>
+                    <img
+                      className={styles.categoryImage}
+                      src={image}
+                      alt=""
+                      width="400"
+                      height="500"
+                      loading="lazy"
+                    />
+                    <span className={styles.categoryOverlay} aria-hidden="true" />
+                  </>
+                ) : (
+                  <span className={styles.categoryComingSoon}>
+                    <span className={styles.comingSoonTitle}>Próximamente</span>
+                    <span className={styles.comingSoonDivider} />
+                    <span className={styles.comingSoonText}>
+                      NUEVOS PRODUCTOS EN CAMINO
+                    </span>
+                  </span>
                 )}
-                <span className={styles.categoryOverlay} aria-hidden="true" />
                 <span className={styles.categoryName}>{label}</span>
               </Link>
             ))}

@@ -61,6 +61,10 @@ const orderSchema = new mongoose.Schema(
       enum: ["pending", "processing", "shipped", "delivered", "cancelled"],
       default: "pending",
     },
+    hiddenFromHistory: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useCart } from "../../hooks/useCart.js";
@@ -54,10 +55,15 @@ export default function Navbar() {
     logout?.();
   };
 
-  const links =
-    user?.role === "admin"
-      ? [...NAV_LINKS, { to: "/admin", label: "Admin" }]
-      : NAV_LINKS;
+  const links = user
+    ? [
+        ...NAV_LINKS,
+        ...(user.role === "admin"
+          ? [{ to: "/admin", label: "Admin" }]
+          : []),
+        { to: "/mis-pedidos", label: "Mis pedidos" },
+      ]
+    : NAV_LINKS;
 
   return (
     <>

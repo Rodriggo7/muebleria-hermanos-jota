@@ -1,6 +1,37 @@
-.page { display: grid; gap: var(--space-5); padding-block: var(--space-6); }
+.page {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-6);
+}
 
-.list { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.pageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  color: var(--color-primary);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
 .order {
   display: grid;
@@ -12,11 +43,26 @@
   box-shadow: var(--shadow-sm);
 }
 
-.orderHeader { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
-.orderId { font-family: var(--font-serif); font-size: var(--fs-lg); color: var(--color-text); }
-.date { font-size: var(--fs-sm); font-weight: var(--fw-light); color: var(--color-text-muted); }
+.orderHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
 
-/* ---- Estado del pedido (badge) ---------------------------------------- */
+.orderId {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  color: var(--color-text);
+}
+
+.date {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-light);
+  color: var(--color-text-muted);
+}
+
 .status {
   display: inline-block;
   padding: var(--space-1) var(--space-3);
@@ -28,16 +74,76 @@
   background-color: var(--color-info-tint);
   border-radius: var(--radius-pill);
 }
-.statusPending { color: var(--color-warning-text); background-color: var(--color-warning-tint); }
-.statusProcessing { color: var(--color-rose-dark); background-color: var(--color-rose-tint); }
-.statusDelivered { color: var(--color-secondary-darker); background-color: var(--color-secondary-tint); }
-.statusCancelled { color: var(--color-error); background-color: var(--color-error-tint); }
 
-/* ---- Ítems del pedido -------------------------------------------------- */
-.items { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-.itemRow { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--fs-sm); }
-.itemName { min-width: 0; overflow-wrap: anywhere; }
-.itemQty { color: var(--color-text-muted); }
+.statusPending {
+  color: var(--color-warning-text);
+  background-color: var(--color-warning-tint);
+}
+
+.statusProcessing {
+  color: var(--color-rose-dark);
+  background-color: var(--color-rose-tint);
+}
+
+.statusDelivered {
+  color: var(--color-secondary-darker);
+  background-color: var(--color-secondary-tint);
+}
+
+.statusCancelled {
+  color: var(--color-error);
+  background-color: var(--color-error-tint);
+}
+
+.items {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.itemRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+.itemName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.itemQty {
+  color: var(--color-text-muted);
+}
+
+.cancelButton {
+  justify-self: start;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-error);
+  font-weight: var(--fw-medium);
+  background-color: transparent;
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cancelButton:hover:not(:disabled) {
+  background-color: var(--color-error-tint);
+}
+
+.cancelButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.actionError {
+  margin: 0;
+  color: var(--color-error);
+}
 
 .total {
   display: flex;
@@ -50,11 +156,25 @@
   border-top: 1px solid var(--color-border);
 }
 
-/* ---- Estados ----------------------------------------------------------- */
-.empty { composes: empty-state from global; }
-.loading { display: grid; place-items: center; padding: var(--space-8); }
-.error { margin-block: var(--space-4); }
+/* ---- Estados ---- */
+.empty {
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+}
+
+.error {
+  margin-block: var(--space-4);
+}
 
 @media (min-width: 768px) {
-  .order { padding: var(--space-5); }
+  .order {
+    padding: var(--space-5);
+  }
 }

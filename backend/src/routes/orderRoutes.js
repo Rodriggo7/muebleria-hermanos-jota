@@ -5,6 +5,8 @@ import {
   getAllOrders,
   getOrderById,
   updateOrderStatus,
+  cancelMyOrder,
+  hideMyCancelledOrderFromHistory,
 } from "../controllers/orderController.js";
 import { validateCreateOrder } from "../validators/orderValidator.js";
 import validateOrderStatus from "../validators/orderStatusValidator.js";
@@ -17,6 +19,13 @@ router.use(authenticateToken);
 
 router.post("/", validateCreateOrder, createOrder);
 router.get("/my-orders", getMyOrders);
+
+// El usuario puede cancelar únicamente sus propios pedidos pendientes.
+router.patch("/:id/cancel", cancelMyOrder);
+
+// Oculta del historial del usuario únicamente pedidos cancelados.
+router.delete("/:id/history", hideMyCancelledOrderFromHistory);
+
 router.get("/:id", getOrderById);
 
 router.get("/", requireAdmin, getAllOrders);
